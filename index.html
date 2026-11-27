@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="./src/output.css"/>  
+  </head>
+
+  <body
+    class="min-h-[100dvh] bg-[#0a0a0a] text-[#f5f5f5] antialiased selection:bg-white/20 selection:text-white overflow-x-hidden flex flex-col items-center sm:justify-center sm:py-8 sm:px-4"
+  >
+    <div
+      id="app-card"
+      class="w-full min-h-[100dvh] sm:min-h-0 sm:max-w-[430px] bg-[#151515] sm:rounded-[40px] sm:border sm:border-white/[0.08] sm:shadow-[0_24px_80px_rgba(0,0,0,0.75)] flex flex-col justify-between pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 sm:py-7"
+    >
+      <div class="w-full min-w-0">
+     
+        <section id="search-section" aria-label="City search" class="relative mb-7">
+          <div
+            class="flex items-center bg-[#1e1e1e] border border-white/[0.08] rounded-full pl-4 pr-1 focus-within:border-white/25 transition-colors"
+          >
+            <svg
+              class="w-[18px] h-[18px] text-[#9a9a9a] shrink-0 pointer-events-none"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.5-3.5"></path>
+            </svg>
+
+            <input
+              id="city-search-input"
+              type="text"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="Search for a city"
+              aria-label="Search for a city"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="search-suggestions"
+              aria-activedescendant=""
+              class="w-full min-w-0 min-h-[44px] bg-transparent pl-3 pr-1 text-[0.9375rem] text-[#f5f5f5] placeholder:text-[#9a9a9a] focus:outline-none"
+            />
+
+            <button
+              id="search-clear-btn"
+              type="button"
+              aria-label="Clear search"
+              class="hidden min-w-[44px] min-h-[44px] shrink-0 items-center justify-center rounded-full text-[#9a9a9a] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            >
+              <svg
+                class="w-[18px] h-[18px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M18 6L6 18"></path>
+                <path d="M6 6l12 12"></path>
+              </svg>
+            </button>
+
+            <button
+              id="locate-btn"
+              type="button"
+              aria-label="Use my current location"
+              title="Use my current location"
+              class="min-w-[44px] min-h-[44px] shrink-0 flex items-center justify-center rounded-full text-[#9a9a9a] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            >
+              <svg
+                class="w-[18px] h-[18px]"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M12 2v3"></path>
+                <path d="M12 19v3"></path>
+                <path d="M2 12h3"></path>
+                <path d="M19 12h3"></path>
+                <circle cx="12" cy="12" r="7"></circle>
+              </svg>
+            </button>
+          </div>
+
+         
+          <ul
+            id="search-suggestions"
+            role="listbox"
+            aria-label="City suggestions"
+            class="hidden absolute left-0 right-0 top-full mt-2 z-30 max-h-64 overflow-y-auto rounded-2xl bg-[#1c1c1c] border border-white/[0.08] shadow-[0_16px_40px_rgba(0,0,0,0.65)] py-1.5"
+          ></ul>
+        </section>
+
+        
+        <div id="status-banner" aria-live="polite" class="mb-0"></div>
+
+       
+        <main id="weather-main" class="w-full min-w-0">
+        
+          <header id="weather-header" class="flex items-start justify-between gap-3"></header>
+
+         
+          <div id="location-notice" aria-live="polite"></div>
+
+         
+          <section id="weather-current" aria-label="Current weather"></section>
+
+        
+          <section id="weather-hourly" aria-label="Next 24 hours forecast"></section>
+
+        
+          <section id="weather-details" aria-label="Weather details"></section>
+
+         
+          <section id="weather-daily" aria-label="5-day forecast"></section>
+        </main>
+      </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

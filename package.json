@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "scripts": {
+  "build": "node generate-config.js && npx @tailwindcss/cli -i style.css -o ./src/output.css --minify"
+}
+}
